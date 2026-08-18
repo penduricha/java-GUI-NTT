@@ -84,7 +84,7 @@ public class BookDAO implements I_BookDAO{
 
     @Override
     public List<Book> getBooksFromCsvFile() {
-        List<Book> list = new ArrayList<>();
+        bookList.clear();
         try (BufferedReader reader = new BufferedReader(new FileReader(CSV_FILE))) {
             String line = reader.readLine(); // Bỏ qua dòng tiêu đề
             while ((line = reader.readLine()) != null) {
@@ -92,13 +92,13 @@ public class BookDAO implements I_BookDAO{
                 if (parts.length >= 5) {
                     Book book = new Book(parts[1], parts[2], parts[3], Integer.parseInt(parts[4]));
                     book.setBookID(parts[0]);
-                    list.add(book);
+                    bookList.add(book);
                 }
             }
         } catch (IOException | NumberFormatException e) {
             e.printStackTrace();
         }
-        return list;
+        return bookList;
     }
 
 

@@ -1,3 +1,6 @@
 BookID,BookName,Author,Genre,Quantity
-B001,Mr bean,Bean,Comedy,100
-B002,Mr bean 2,Bean,Comedy,100
+3,3,3,Fiction,1
+b1,math,A,Fiction,1
+b2,math,A,Fiction,1
+t2,math ,A,Fiction,1
+baa1,wqqwqw,mr ABC,Fiction,1
