@@ -49,9 +49,11 @@ public class FrmBooks extends JFrame {
     public FrmBooks() {
         setTitle("BookNest | Library manager");
         setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setMinimumSize(new Dimension(1040, 680));
-        setSize(1220, 790);
+        setMinimumSize(new Dimension(1080, 720));
+        setSize(1360, 820);
         setLocationRelativeTo(null);
+        // Use the available screen space so controls and text are comfortably readable.
+        setExtendedState(getExtendedState() | JFrame.MAXIMIZED_BOTH);
         getContentPane().setBackground(CANVAS);
         setLayout(new BorderLayout(0, 0));
 
@@ -73,13 +75,13 @@ public class FrmBooks extends JFrame {
         heading.setOpaque(false);
         heading.setLayout(new BoxLayout(heading, BoxLayout.Y_AXIS));
         JLabel eyebrow = new JLabel("LIBRARY MANAGEMENT");
-        eyebrow.setFont(new Font("SansSerif", Font.BOLD, 11));
+        eyebrow.setFont(new Font("SansSerif", Font.BOLD, 13));
         eyebrow.setForeground(BLUE);
         JLabel title = new JLabel("Book collection");
-        title.setFont(new Font("SansSerif", Font.BOLD, 27));
+        title.setFont(new Font("SansSerif", Font.BOLD, 32));
         title.setForeground(INK);
         JLabel subtitle = new JLabel("Manage your catalog in one simple workspace");
-        subtitle.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        subtitle.setFont(new Font("SansSerif", Font.PLAIN, 15));
         subtitle.setForeground(MUTED);
         heading.add(eyebrow);
         heading.add(Box.createVerticalStrut(5));
@@ -103,9 +105,9 @@ public class FrmBooks extends JFrame {
         card.setBorder(new EmptyBorder(10, 16, 10, 24));
         card.setLayout(new BoxLayout(card, BoxLayout.Y_AXIS));
         JLabel label = new JLabel(caption);
-        label.setFont(new Font("SansSerif", Font.BOLD, 10));
+        label.setFont(new Font("SansSerif", Font.BOLD, 11));
         label.setForeground(MUTED);
-        value.setFont(new Font("SansSerif", Font.BOLD, 21));
+        value.setFont(new Font("SansSerif", Font.BOLD, 25));
         value.setForeground(INK);
         card.add(label);
         card.add(Box.createVerticalStrut(4));
@@ -127,16 +129,16 @@ public class FrmBooks extends JFrame {
         card.setBackground(Color.WHITE);
         card.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(BORDER), new EmptyBorder(22, 20, 20, 20)));
-        card.setPreferredSize(new Dimension(310, 0));
+        card.setPreferredSize(new Dimension(350, 0));
 
         JPanel titlePanel = new JPanel();
         titlePanel.setOpaque(false);
         titlePanel.setLayout(new BoxLayout(titlePanel, BoxLayout.Y_AXIS));
         JLabel title = new JLabel("Book details");
-        title.setFont(new Font("SansSerif", Font.BOLD, 18));
+        title.setFont(new Font("SansSerif", Font.BOLD, 21));
         title.setForeground(INK);
         JLabel subtitle = new JLabel("Add a new title or edit a selection");
-        subtitle.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        subtitle.setFont(new Font("SansSerif", Font.PLAIN, 14));
         subtitle.setForeground(MUTED);
         titlePanel.add(title);
         titlePanel.add(Box.createVerticalStrut(5));
@@ -172,14 +174,14 @@ public class FrmBooks extends JFrame {
         gbc.gridy = row * 2;
         gbc.insets = new Insets(row == 0 ? 4 : 15, 0, 6, 0);
         JLabel label = new JLabel(labelText);
-        label.setFont(new Font("SansSerif", Font.BOLD, 10));
+        label.setFont(new Font("SansSerif", Font.BOLD, 11));
         label.setForeground(MUTED);
         panel.add(label, gbc);
         gbc.gridy++;
         gbc.insets = new Insets(0, 0, 0, 0);
-        field.setPreferredSize(new Dimension(240, 38));
+        field.setPreferredSize(new Dimension(280, 44));
         if (field instanceof JTextField || field instanceof JComboBox<?> || field instanceof JSpinner) {
-            field.setFont(new Font("SansSerif", Font.PLAIN, 13));
+            field.setFont(new Font("SansSerif", Font.PLAIN, 15));
         }
         panel.add(field, gbc);
     }
@@ -196,10 +198,10 @@ public class FrmBooks extends JFrame {
         heading.setOpaque(false);
         heading.setLayout(new BoxLayout(heading, BoxLayout.Y_AXIS));
         JLabel title = new JLabel("Catalog");
-        title.setFont(new Font("SansSerif", Font.BOLD, 18));
+        title.setFont(new Font("SansSerif", Font.BOLD, 21));
         title.setForeground(INK);
         JLabel subtitle = new JLabel("Browse, search and select a book to edit");
-        subtitle.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        subtitle.setFont(new Font("SansSerif", Font.PLAIN, 14));
         subtitle.setForeground(MUTED);
         heading.add(title);
         heading.add(Box.createVerticalStrut(5));
@@ -207,26 +209,26 @@ public class FrmBooks extends JFrame {
         toolbar.add(heading, BorderLayout.WEST);
         txtSearch.putClientProperty("JTextField.placeholderText", "Search books…");
         txtSearch.setToolTipText("Search by ID, title, author or genre");
-        txtSearch.setPreferredSize(new Dimension(230, 38));
+        txtSearch.setPreferredSize(new Dimension(280, 44));
         toolbar.add(txtSearch, BorderLayout.EAST);
         card.add(toolbar, BorderLayout.NORTH);
 
         table.setRowSorter(sorter);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
-        table.setRowHeight(42);
+        table.setRowHeight(48);
         table.setShowVerticalLines(false);
         table.setShowHorizontalLines(true);
         table.setGridColor(new Color(237, 241, 246));
         table.setIntercellSpacing(new Dimension(0, 1));
         table.setFillsViewportHeight(true);
-        table.setFont(new Font("SansSerif", Font.PLAIN, 13));
+        table.setFont(new Font("SansSerif", Font.PLAIN, 15));
         table.setForeground(INK);
         table.setSelectionBackground(new Color(229, 239, 255));
         table.setSelectionForeground(INK);
-        table.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 11));
+        table.getTableHeader().setFont(new Font("SansSerif", Font.BOLD, 13));
         table.getTableHeader().setForeground(MUTED);
         table.getTableHeader().setBackground(new Color(248, 250, 252));
-        table.getTableHeader().setPreferredSize(new Dimension(0, 40));
+        table.getTableHeader().setPreferredSize(new Dimension(0, 46));
         table.getTableHeader().setReorderingAllowed(false);
         table.setDefaultRenderer(Object.class, new DefaultTableCellRenderer() {
             @Override public Component getTableCellRendererComponent(JTable source, Object value,
@@ -259,11 +261,11 @@ public class FrmBooks extends JFrame {
         status.setBackground(Color.WHITE);
         status.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createMatteBorder(1, 0, 0, 0, BORDER), new EmptyBorder(10, 28, 10, 28)));
-        statusLabel.setFont(new Font("SansSerif", Font.PLAIN, 12));
+        statusLabel.setFont(new Font("SansSerif", Font.PLAIN, 14));
         statusLabel.setForeground(MUTED);
         status.add(statusLabel, BorderLayout.WEST);
         JLabel storageNote = new JLabel("ArrayList + CSV file  ·  No database");
-        storageNote.setFont(new Font("SansSerif", Font.PLAIN, 11));
+        storageNote.setFont(new Font("SansSerif", Font.PLAIN, 13));
         storageNote.setForeground(MUTED);
         status.add(storageNote, BorderLayout.EAST);
         return status;
@@ -311,11 +313,11 @@ public class FrmBooks extends JFrame {
     private void styleButton(JButton button, Color background, Color foreground) {
         button.setBackground(background);
         button.setForeground(foreground);
-        button.setFont(new Font("SansSerif", Font.BOLD, 12));
+        button.setFont(new Font("SansSerif", Font.BOLD, 14));
         button.setFocusPainted(false);
         button.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(background.equals(Color.WHITE) ? background : BORDER),
-                new EmptyBorder(10, 8, 10, 8)));
+                new EmptyBorder(12, 10, 12, 10)));
         button.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
     }
 
