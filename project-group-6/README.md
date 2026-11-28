@@ -4,8 +4,8 @@ Desktop app quản lý sách bằng Java Swing. Repository dùng `ArrayList` tro
 
 ## Yêu cầu
 
-- JDK 17+
-- Gradle 8+ (hoặc mở project bằng IntelliJ IDEA và import Gradle)
+- Gradle 8+ (hoặc dùng Gradle Wrapper / mở project bằng IntelliJ IDEA và import Gradle)
+- Gradle sẽ tự tải JDK 17 qua Foojay nếu máy chưa có toolchain phù hợp; cần kết nối Internet ở lần sync đầu.
 
 ## Chạy ứng dụng
 
