@@ -1,5 +1,5 @@
 import java.io.Serializable;
-import java.util.Objects;
+import java.util.Locale;
 
 public class Book implements Serializable {
 
@@ -51,14 +51,16 @@ public class Book implements Serializable {
 
     @Override
     public boolean equals(Object o) {
-        if (o == null || getClass() != o.getClass()) return false;
-        Book book = (Book) o;
-        return Objects.equals(bookID, book.bookID);
+        if (this == o) return true;
+        if (!(o instanceof Book book)) return false;
+        // An unassigned book ID is not a shared identity.
+        return bookID != null && book.bookID != null
+                && bookID.trim().equalsIgnoreCase(book.bookID.trim());
     }
 
     @Override
     public int hashCode() {
-        return Objects.hashCode(bookID);
+        return bookID == null ? 0 : bookID.trim().toLowerCase(Locale.ROOT).hashCode();
     }
 
     public Book(){

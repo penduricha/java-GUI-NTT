@@ -1,18 +1,11 @@
-import java.util.*;
+import java.util.List;
 
 public interface I_BookDAO {
-
-    public List<Book> getBooks();
-
-    public boolean addBook(Book book);
-
-    public Book findBookByBookID(String bookID);
-
-    public boolean deleteBookByBookID(String bookID);
-
-    public boolean updateBookByBookID(Book book);
-
-    public boolean writeToCsvFile();
-
-    public List<Book> getBooksFromCsvFile();
+    List<Book> getBooks();
+    boolean addBook(Book book);
+    Book findBookByBookID(String bookID);
+    boolean deleteBookByBookID(String bookID);
+    boolean updateBookByBookID(Book book);
+    boolean writeToCsvFile();
+    List<Book> getBooksFromCsvFile();
 }
